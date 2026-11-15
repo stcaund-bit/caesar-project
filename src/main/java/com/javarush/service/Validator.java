@@ -6,7 +6,8 @@ import java.nio.file.Path;
 public class Validator {
 
     public boolean isValidKey(int key, char[] alphabet) {
-        return (key % alphabet.length >= 0 && key % alphabet.length <= alphabet.length - 1);
+        System.out.println(alphabet.length);
+        return (key >=0 && key < alphabet.length && key % alphabet.length >= 0 && key % alphabet.length <= alphabet.length - 1);
     }
 
     public boolean isFileExists(String filePath) {
