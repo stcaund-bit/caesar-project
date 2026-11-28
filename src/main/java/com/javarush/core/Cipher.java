@@ -7,26 +7,27 @@ public class Cipher {
 
     private final char[] alphabet;
 
+    private Map<Character, Integer> alphMapByChar;
+    private Map<Integer, Character> alphMapByKey;
+
     public Cipher(char[] alphabet) {
         this.alphabet = alphabet;
+        alphMapByChar = new TreeMap<>();
+        alphMapByKey = new TreeMap<>();
+        for (int i = 0; i < alphabet.length; i++) {
+            alphMapByChar.put(alphabet[i], i);
+            alphMapByKey.put(i, alphabet[i]);
+        }
     }
 
     public String encrypt(String text, int shift) {
         text = text.toLowerCase();
         String encrypted = "";
-        TreeMap<Integer, Character> alphabetMap = new TreeMap<>();
-        for (int i = 0; i < alphabet.length; i++) {
-            alphabetMap.put(i, alphabet[i]);
-        }
+
         for (int i = 0; i < text.length(); i++) {
-            if (alphabetMap.containsValue(text.charAt(i))) {
-                int symbolCode = -1;
-                for (Map.Entry<Integer, Character> entry : alphabetMap.entrySet()) {
-                    if (text.charAt(i) == entry.getValue()) {
-                        symbolCode = entry.getKey();
-                    }
-                }
-                encrypted = encrypted + alphabetMap.get((symbolCode + shift) % alphabetMap.size());
+            if (alphMapByKey.containsValue(text.charAt(i))) {
+                Integer symbolCode = alphMapByChar.get(text.charAt(i));
+                encrypted += alphMapByKey.get((symbolCode + shift) % alphMapByChar.size());
             }
         }
         return encrypted;
