@@ -22,15 +22,15 @@ public class Cipher {
 
     public String encrypt(String text, int shift) {
         text = text.toLowerCase();
-        String encrypted = "";
+        StringBuilder encrypted = new StringBuilder();
 
         for (int i = 0; i < text.length(); i++) {
             if (alphMapByKey.containsValue(text.charAt(i))) {
                 Integer symbolCode = alphMapByChar.get(text.charAt(i));
-                encrypted += alphMapByKey.get((symbolCode + shift) % alphMapByChar.size());
+                encrypted.append(alphMapByKey.get((symbolCode + shift) % alphMapByChar.size()));
             }
         }
-        return encrypted;
+        return encrypted.toString();
     }
 
     public String decrypt(String encryptedText, int shift) {
