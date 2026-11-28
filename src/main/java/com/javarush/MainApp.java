@@ -107,7 +107,6 @@ public class MainApp {
                 throw new CipherException("Введенный ключ за границами допустимого диапазона: " + cipherCode);
             }
         } catch (NumberFormatException e) {
-            //System.out.println("Введен некорректный ключ!");
             throw new CipherException("Введен некорректный ключ!", e);
         }
         String content = fileManager.readFile(fileFrom);
